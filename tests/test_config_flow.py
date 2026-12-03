@@ -1652,3 +1652,74 @@ async def test_coordinator_none_coordinates(hass):
 
     assert data[CONF_LATITUDE] == hass.config.latitude
     assert data[CONF_LONGITUDE] == hass.config.longitude
+
+
+async def test_cheapest_gps_option_create_and_reconfigure(hass):
+    """Test enabling GPS on cheapest gas tracker creation and toggling it in reconfigure."""
+    hub = MockConfigEntry(domain=DOMAIN, unique_id="hub", data={CONF_NAME: "Hub"})
+    hub.add_to_hass(hass)
+
+    # 1. Create cheapest subentry with CONF_GPS=True
+    result = await hass.config_entries.subentries.async_init(
+        (hub.entry_id, "station"), context={"source": "user"}
+    )
+    result = await hass.config_entries.subentries.async_configure(
+        result["flow_id"], {"next_step_id": "cheapest"}
+    )
+    assert result["type"] == FlowResultType.FORM
+    assert result["step_id"] == "cheapest"
+
+    with patch(
+        "custom_components.gasbuddy.config_flow._get_nearby_brands_and_stations",
+        return_value=({}, {}),
+    ):
+        result = await hass.config_entries.subentries.async_configure(
+            result["flow_id"],
+            {
+                CONF_NAME: "Cheapest Gas",
+                CONF_FUEL_KEY: "regular_gas",
+                CONF_PRICE_TYPE: "best",
+                CONF_GPS: True,
+            },
+        )
+        assert result["type"] == FlowResultType.FORM
+        assert result["step_id"] == "cheapest_filters"
+
+    result = await hass.config_entries.subentries.async_configure(result["flow_id"], {})
+    assert result["type"] == FlowResultType.CREATE_ENTRY
+    assert result["data"][CONF_GPS] is True
+
+    # 2. Reconfigure cheapest subentry to toggle CONF_GPS=False
+    subentry = next(iter(hub.subentries.values()))
+    result = await hass.config_entries.subentries.async_init(
+        (hub.entry_id, "station"),
+        context={
+            "source": "reconfigure",
+            "unique_id": subentry.unique_id,
+            "subentry_id": subentry.subentry_id,
+        },
+    )
+    assert result["type"] == FlowResultType.FORM
+    assert result["step_id"] == "reconfigure_cheapest"
+
+    with patch(
+        "custom_components.gasbuddy.config_flow._get_nearby_brands_and_stations",
+        return_value=({}, {}),
+    ):
+        result = await hass.config_entries.subentries.async_configure(
+            result["flow_id"],
+            {
+                CONF_NAME: "Cheapest Gas",
+                CONF_FUEL_KEY: "regular_gas",
+                CONF_PRICE_TYPE: "best",
+                CONF_GPS: False,
+            },
+        )
+        assert result["type"] == FlowResultType.FORM
+        assert result["step_id"] == "reconfigure_cheapest_filters"
+
+    result = await hass.config_entries.subentries.async_configure(result["flow_id"], {})
+    assert result["type"] == FlowResultType.ABORT
+    assert result["reason"] == "reconfigure_successful"
+    updated_subentry = hub.subentries[subentry.subentry_id]
+    assert updated_subentry.data[CONF_GPS] is False

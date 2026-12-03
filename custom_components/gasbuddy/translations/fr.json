@@ -119,7 +119,8 @@
                         "name": "Nom",
                         "zipcode": "Code postal (optionnel — laisser vide pour utiliser les coordonnées HA)",
                         "fuel_key": "Type de carburant",
-                        "price_type": "Type de prix"
+                        "price_type": "Type de prix",
+                        "gps": "Afficher les stations sur la carte"
                     }
                 },
                 "cheapest_filters": {
@@ -161,7 +162,8 @@
                         "name": "Nom",
                         "zipcode": "Code postal (optionnel — laisser vide pour utiliser les coordonnées HA)",
                         "fuel_key": "Type de carburant",
-                        "price_type": "Type de prix"
+                        "price_type": "Type de prix",
+                        "gps": "Afficher les stations sur la carte"
                     }
                 }
             }

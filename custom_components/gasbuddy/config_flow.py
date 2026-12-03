@@ -459,6 +459,7 @@ def _get_schema_cheapest(  # pylint: disable-next=unused-argument
                 mode=SelectSelectorMode.DROPDOWN,
             )
         ),
+        vol.Optional(CONF_GPS, default=_get_default(CONF_GPS, False)): cv.boolean,
     })
 
 
@@ -911,6 +912,7 @@ class GasBuddySubentryFlowHandler(ConfigSubentryFlow):
                 CONF_CHEAPEST: True,
                 CONF_FUEL_KEY: user_input[CONF_FUEL_KEY],
                 CONF_PRICE_TYPE: user_input[CONF_PRICE_TYPE],
+                CONF_GPS: user_input.get(CONF_GPS, False),
             }
             postal = (user_input.get(CONF_POSTAL) or "").strip()
             if postal:
@@ -941,7 +943,7 @@ class GasBuddySubentryFlowHandler(ConfigSubentryFlow):
                 CONF_INCLUDE_STATIONS: user_input.get(CONF_INCLUDE_STATIONS, []),
                 CONF_INTERVAL: 3600,
                 CONF_UOM: True,
-                CONF_GPS: False,
+                CONF_GPS: self._data.get(CONF_GPS, False),
                 CONF_EV_CHARGING: False,
                 CONF_FETCH_GAS: True,
             }
@@ -999,6 +1001,7 @@ class GasBuddySubentryFlowHandler(ConfigSubentryFlow):
                 CONF_NAME: user_input[CONF_NAME],
                 CONF_FUEL_KEY: user_input[CONF_FUEL_KEY],
                 CONF_PRICE_TYPE: user_input[CONF_PRICE_TYPE],
+                CONF_GPS: user_input.get(CONF_GPS, False),
             }
             postal = (user_input.get(CONF_POSTAL) or "").strip()
             if postal:
