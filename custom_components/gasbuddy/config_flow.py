@@ -976,7 +976,7 @@ class GasBuddySubentryFlowHandler(ConfigSubentryFlow):
                 self.hass, brands, stations, user_input, self._data
             ),
             description_placeholders={
-                "brand_adjustments_url": "https://github.com/firstof9/ha-gasbuddy#brand-price-adjustments"
+                "brand_adjustments_url": "https://firstof9.github.io/ha-gasbuddy/configuration/#brand-price-adjustments"
             },
             errors=self._errors,
         )
@@ -1060,7 +1060,7 @@ class GasBuddySubentryFlowHandler(ConfigSubentryFlow):
                 self.hass, brands, stations, user_input, self._data
             ),
             description_placeholders={
-                "brand_adjustments_url": "https://github.com/firstof9/ha-gasbuddy#brand-price-adjustments"
+                "brand_adjustments_url": "https://firstof9.github.io/ha-gasbuddy/configuration/#brand-price-adjustments"
             },
             errors=self._errors,
         )
@@ -1205,7 +1205,7 @@ class GasBuddyOptionsFlow(config_entries.OptionsFlow):
             step_id="init",
             data_schema=schema,
             description_placeholders={
-                "brand_adjustments_url": "https://github.com/firstof9/ha-gasbuddy#brand-price-adjustments"
+                "brand_adjustments_url": "https://firstof9.github.io/ha-gasbuddy/configuration/#brand-price-adjustments"
             },
             errors=self._errors,
         )

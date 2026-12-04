@@ -1,0 +1,47 @@
+site_name: GasBuddy for Home Assistant
+site_description: Home Assistant custom integration to track fuel prices and EV charging details from GasBuddy.
+site_url: https://firstof9.github.io/ha-gasbuddy/
+repo_name: firstof9/ha-gasbuddy
+repo_url: https://github.com/firstof9/ha-gasbuddy
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: red
+      accent: orange
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: red
+      accent: orange
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - Installation: installation.md
+  - Configuration: configuration.md
+  - Sensors: sensors.md
+  - Services & Examples: services.md
