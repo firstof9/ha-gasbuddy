@@ -8,6 +8,7 @@ isort
 pylint
 tox
 pytest
+pytest-cov
 ruff
 pre-commit==4.7.0
 codespell==2.4.3
