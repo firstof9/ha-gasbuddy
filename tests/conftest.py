@@ -7,8 +7,8 @@ from unittest.mock import patch
 import pytest
 
 # Monkeypatch MockConfigEntry to convert non-hub GasBuddy entries to Hub + Subentry
-from pytest_homeassistant_custom_component import common
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant import common
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.gasbuddy.const import (
     CONF_BRAND_ADJUSTMENTS,
