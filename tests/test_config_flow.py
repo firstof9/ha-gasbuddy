@@ -4,8 +4,8 @@ from types import MappingProxyType
 from unittest.mock import patch
 
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
-from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMockResponse
+from pytest_homeassistant.common import MockConfigEntry
+from pytest_homeassistant.test_util.aiohttp import AiohttpClientMockResponse
 from yarl import URL
 
 from custom_components.gasbuddy import _async_migrate_legacy_entries  # noqa: PLC2701

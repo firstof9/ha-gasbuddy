@@ -37,7 +37,7 @@ custom_components/gasbuddy/
   PEP 758 parenthesis-free `except`: ruff will rewrite
   `except (TypeError, ValueError):` to `except TypeError, ValueError:`.
   That's valid Python 3.14 — don't fight it.
-- **Tests**: `pytest` + `pytest-homeassistant-custom-component`. The
+- **Tests**: `pytest` + `pytest-homeassistant`. The
   full suite is ~99 tests, runs in 15–25 seconds.
 
 ```bash
@@ -141,7 +141,7 @@ the existing call shape or update the tests.
 | HA setup stalls for ~minutes | `add_update_listener` not wrapped in `async_on_unload` | Wrap it; the listener accumulates across reloads |
 | Config-flow shows "Invalid station ID" but station is fine | Cloudflare is blocking the CSRF fetch | User needs FlareSolverr; surfaced as `CloudflareBlocked` → `cloudflare` error key |
 | Duplicate sensor entities for one station | Missing `async_set_unique_id` / `_abort_if_unique_id_configured` | Already in place for the three flow paths; don't bypass |
-| HA test env install fails | `pytest-homeassistant-custom-component==0.13.333` requires py 3.14 | Use `uv venv --python 3.14` |
+| HA test env install fails | `pytest-homeassistant` requires py 3.14 | Use `uv venv --python 3.14` |
 
 ## When you change the public surface
 
