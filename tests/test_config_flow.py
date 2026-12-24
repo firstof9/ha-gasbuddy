@@ -679,12 +679,13 @@ async def test_get_station_list_edge_cases(hass):
         mock_search.assert_called_once_with(lat=41.8781, lon=-87.6298, zipcode=None)
         assert res == {"not_found": "No stations in search area."}
 
-    # MissingSearchData exception raises SearchFailed
-    with (
-        patch("py_gasbuddy.GasBuddy.location_search", side_effect=MissingSearchData),
-        pytest.raises(SearchFailed),
-    ):
-        await _get_station_list(hass, {CONF_POSTAL: "12345"})
+    # MissingSearchData, APIError, LibraryError, and CSRFTokenMissing raise SearchFailed
+    for exc in (MissingSearchData, APIError, LibraryError, CSRFTokenMissing):
+        with (
+            patch("py_gasbuddy.GasBuddy.location_search", side_effect=exc),
+            pytest.raises(SearchFailed),
+        ):
+            await _get_station_list(hass, {CONF_POSTAL: "12345"})
 
     # Station ID is None in search results
     with patch(
