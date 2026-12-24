@@ -16,7 +16,7 @@
     "gasbuddy"
   ],
   "requirements": [
-    "py_gasbuddy==0.7.0"
+    "py_gasbuddy==1.0.0"
   ],
   "version": "0.0.0-dev"
 }

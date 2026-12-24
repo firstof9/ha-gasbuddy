@@ -245,7 +245,7 @@ async def _get_station_list(  # noqa: PLR0914
             cache_file=_cache_path(hass),
             session=async_get_clientsession(hass),
         ).location_search(lat=lat, lon=lon, zipcode=postal)
-    except MissingSearchData as ex:
+    except (MissingSearchData, APIError, LibraryError, CSRFTokenMissing) as ex:
         _LOGGER.warning("Error searching for stations: %s", ex)
         raise SearchFailed from ex
 
