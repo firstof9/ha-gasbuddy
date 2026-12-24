@@ -1,5 +1,6 @@
 -r requirements.txt
 pytest-homeassistant==2026.12.3
+habluetooth<10
 black
 flake8
 mypy
